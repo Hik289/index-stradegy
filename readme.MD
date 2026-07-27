@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>MATLAB index-enhancement workflow with neutralization, optimization, and simulation steps.</strong>
+  <strong>Conference-style artifact for MATLAB index-enhancement simulations.</strong>
 </p>
 
 <p align="center">
@@ -14,57 +14,70 @@
 
 ## Abstract
 
-This repository is a conference-style artifact for MATLAB index-enhancement simulation under neutralization constraints. It packages the code and notes needed to inspect the central research question: How does index enhancement change after factor neutralization and tracking-error control? The emphasis is on transparent entry points, reproducible execution, and clear separation between code, local data, and generated outputs.
+This repository is organized as a conference-style artifact for index-enhancement strategy research. It is written for a reviewer or collaborator who wants to identify the exact entry points, understand the expected outputs, and reproduce the core evidence without reverse-engineering the folder layout. The central question is: **How does index enhancement change after neutralization, optimization, and tracking-error control?**
+
+## Contribution Summary
+
+- Numbered MATLAB reproduction flow.
+- Neutralization and enhancement scripts.
+- Batch simulation entry point.
 
 ## Artifact at a Glance
 
 | Item | Details |
 | --- | --- |
-| Research question | How does index enhancement change after factor neutralization and tracking-error control? |
-| Primary artifact | Numbered MATLAB scripts and utility functions. |
+| Research question | How does index enhancement change after neutralization, optimization, and tracking-error control? |
+| Primary contribution | Numbered MATLAB reproduction flow; Neutralization and enhancement scripts; Batch simulation entry point |
 | Main entry points | `step1_neutral_test.m` through `step4_simulate_batch.m` |
-| Expected outputs | Neutralization checks, optimized weights, and simulation summaries. |
+| Runtime | MATLAB with repository utilities on the path |
+| Data expectation | Local index, factor, and benchmark inputs |
+| Expected evidence | Neutralization checks, optimized weights, and simulation summaries |
 
 ## Repository Structure
 
 | Item | Details |
 | --- | --- |
-| `step1_neutral_test.m` | factor neutralization test. |
-| `step2_enhance_demo.m`, `step2_enhance_test.m` | index-enhancement demos and tests. |
-| `step3_simulate_test.m` | single simulation test. |
-| `step4_simulate_batch.m` | batch simulation runner. |
-| `utils/` | shared MATLAB utilities. |
+| Entry points | `step1_neutral_test.m` through `step4_simulate_batch.m` |
+| Experiment assets | Local index, factor, and benchmark inputs |
+| Generated artifacts | Neutralization checks, optimized weights, and simulation summaries |
+| Documentation role | README records the reproducibility protocol, reviewer-facing checks, and citation metadata |
 
 ## Reproducibility Protocol
 
-1. `git clone git@github.com:Hik289/index-stradegy.git`
-2. Open MATLAB and add the repository root plus `utils/` to the path.
-3. Run `step1_neutral_test.m` first, then proceed through the numbered scripts.
-4. Record the data window, random seed, software versions, machine type, and exact command used for any full rerun.
-5. Store regenerated figures, tables, checkpoints, or reports under the existing result folders instead of overwriting raw inputs.
+1. Clone the repository: `git clone git@github.com:Hik289/index-stradegy.git`.
+2. Prepare the runtime listed in **Artifact at a Glance**.
+3. Start from the main entry points rather than auxiliary folders.
+4. Run the smallest script or notebook first to verify local paths and package versions.
+5. Record the command, data window, random seed, machine type, and software versions for each full run.
+6. Store regenerated figures, logs, tables, checkpoints, or reports in named output folders so the original artifacts remain inspectable.
 
 ## Evaluation Protocol
 
-| Step | Reviewer-facing check |
+| Check | Expected reviewer action |
 | --- | --- |
-| Environment | Confirm the listed runtime or notebook environment starts without modifying tracked files. |
-| Minimal run | Execute the smallest entry point before launching longer experiments. |
-| Output check | Compare regenerated files with the expected figures, tables, logs, or reports named in this README. |
-| Extension check | Add new runs as separate scripts, notebooks, or result folders with explicit names. |
+| Entry-point clarity | Confirm the listed scripts or notebooks are the natural starting points. |
+| Minimal execution | Run a small case before attempting the full experiment. |
+| Output traceability | Map every regenerated output back to a command and data setting. |
+| Result inspection | Compare generated artifacts with the expected evidence listed above. |
+| Extension hygiene | Add new experiments as clearly named scripts, notebooks, or output folders. |
 
 ## Expected Results
 
-- The main scripts or notebooks should regenerate the project-specific artifacts listed in **Artifact at a Glance**.
-- Outputs should be traceable to a command, parameter setting, and data window.
-- Any private data path or machine-specific setting should be documented before sharing the artifact externally.
+A successful reproduction should produce or refresh the following evidence: Neutralization checks, optimized weights, and simulation summaries. If local datasets or machine-specific paths are required, document those paths outside the committed code before sharing the artifact.
+
+## Known Limitations
+
+- Large datasets, private data paths, and machine-specific settings may need local configuration.
+- Some historical notebooks or scripts may reflect exploratory runs; prefer the entry points listed above for review.
+- For archival release, add a pinned environment file and a small public fixture when possible.
 
 ## Paper or Reference
 
-No external paper link is currently attached to this project. For now, the code, notebooks, and notes in this repository are the primary reference artifact.
+No external paper link is currently attached to this project. Cite the repository snapshot when using the artifact in academic work.
 
 ## Citation
 
-If this repository supports a paper, cite the paper first and the artifact version second. If no paper is attached, cite the repository snapshot used in the experiment.
+If a paper is attached, cite the paper first and this artifact second. Otherwise cite the repository snapshot used for the experiment.
 
 ```bibtex
 @misc{index_stradegy_artifact_2026,
@@ -82,9 +95,9 @@ No explicit license file is included yet. Add one before public reuse, redistrib
 
 ## Reviewer Checklist
 
-| Claim | How to inspect it |
+| Claim | Inspection path |
 | --- | --- |
-| Code availability | Code and notebooks are present in the repository. |
-| Reproducibility | The protocol above gives the expected setup and run order. |
-| Result traceability | Generated outputs should live in named result, report, log, or output folders. |
-| Extensibility | New experiments should preserve existing artifacts and add clearly named outputs. |
+| Code availability | Core scripts, notebooks, and utilities are tracked in this repository. |
+| Reproducibility | The protocol above states setup, entry points, and output expectations. |
+| Data transparency | Local or private data dependencies should be documented before external release. |
+| Result traceability | Generated outputs should live in named result, report, log, checkpoint, or output folders. |
